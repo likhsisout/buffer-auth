@@ -1,0 +1,1428 @@
+/* Material 3 (Material You) + Dark Claymorphism Hybrid Theme */
+
+:root {
+  /* 1. Color System (Material 3 Dark Tonal Palette) */
+  --md-sys-color-background: #111318;
+  --md-sys-color-surface: #111318;
+  --md-sys-color-surface-container: #1D2026;
+  --md-sys-color-surface-well: #14161B;
+  --md-sys-color-primary: #A8C7FA;
+  --md-sys-color-primary-container: #1E437A;
+  --md-sys-color-on-primary: #062E6F;
+  --md-sys-color-on-primary-container: #D6E3FF;
+  --md-sys-color-on-surface: #E2E2E9;
+  --md-sys-color-on-surface-variant: #8E9099;
+
+  /* Supporting Tonal States */
+  --md-sys-color-surface-dim: #0C0E12;
+  --md-sys-color-surface-bright: #363940;
+  --md-sys-color-surface-container-lowest: #0C0E12;
+  --md-sys-color-surface-container-low: #171A20;
+  --md-sys-color-surface-container-high: #242831;
+  --md-sys-color-surface-container-highest: #2C313C;
+
+  --md-sys-color-secondary: #C2C7CF;
+  --md-sys-color-secondary-container: #333842;
+  --md-sys-color-on-secondary-container: #E0E2EC;
+
+  --md-sys-color-tertiary: #D0BCFF;
+  --md-sys-color-tertiary-container: #4F378B;
+  --md-sys-color-on-tertiary-container: #EADDFF;
+
+  --md-sys-color-outline: #8C9199;
+  --md-sys-color-outline-variant: #424750;
+
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-error-container: #93000A;
+  --md-sys-color-on-error: #690005;
+
+  --md-sys-color-success: #6DD58C;
+  --md-sys-color-warning: #FFB951;
+
+  /* 2. Claymorphism Elevation & Shadow Recipes */
+  --clay-raised-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.45), inset 2px 2px 4px rgba(255, 255, 255, 0.07), inset -3px -3px 6px rgba(0, 0, 0, 0.5);
+  --clay-raised-hover-shadow: 0 12px 20px -4px rgba(0, 0, 0, 0.55), inset 2px 2px 4px rgba(255, 255, 255, 0.11), inset -3px -3px 6px rgba(0, 0, 0, 0.55);
+  --clay-raised-active-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.65), inset -2px -2px 4px rgba(255, 255, 255, 0.05);
+
+  --clay-primary-btn-bg: linear-gradient(145deg, #254F8E, #1B3B6B);
+  --clay-primary-btn-shadow: 0 6px 14px rgba(15, 35, 68, 0.6), inset 2px 2px 4px rgba(255, 255, 255, 0.22), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  --clay-primary-btn-hover-bg: linear-gradient(145deg, #2C5CA3, #20457C);
+  --clay-primary-btn-hover-shadow: 0 8px 18px rgba(15, 35, 68, 0.75), inset 2px 2px 4px rgba(255, 255, 255, 0.3), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  --clay-primary-btn-active-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.6), inset -2px -2px 4px rgba(255, 255, 255, 0.1);
+
+  --clay-well-bg: var(--md-sys-color-surface-well);
+  --clay-well-border: 1px solid rgba(255, 255, 255, 0.03);
+  --clay-well-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.65), inset -2px -2px 4px rgba(255, 255, 255, 0.04);
+  --clay-well-focus-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 4px rgba(255, 255, 255, 0.06), 0 0 0 2px rgba(168, 199, 250, 0.22);
+
+  /* M3 Shapes */
+  --md-shape-corner-xs: 4px;
+  --md-shape-corner-sm: 8px;
+  --md-shape-corner-md: 14px;
+  --md-shape-corner-lg: 16px;
+  --md-shape-corner-xl: 24px;
+  --md-shape-corner-full: 9999px;
+
+  /* Typography & Transitions */
+  --md-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --md-motion-spring: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 480px;
+  min-width: 480px;
+  max-width: 480px;
+  height: 600px;
+  max-height: 600px;
+  overflow: hidden;
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--md-shape-corner-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  background-color: var(--md-sys-color-background);
+}
+
+/* ==========================================================================
+   Header (Raised Squircle Shield & M3 Circular Action Buttons)
+   ========================================================================== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 12px 20px;
+  background-color: var(--md-sys-color-background);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.35);
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Top-left Shield Badge: Raised squircle container with tonal primary tint (#1A2B45) */
+.logo-badge {
+  width: 40px;
+  height: 40px;
+  background-color: #1A2B45;
+  border: none;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--clay-raised-shadow);
+  flex-shrink: 0;
+  transition: transform 0.2s var(--md-motion-spring), box-shadow 0.2s var(--md-motion-spring);
+}
+
+.logo-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--clay-raised-hover-shadow);
+}
+
+.logo-badge svg {
+  width: 20px;
+  height: 20px;
+  color: var(--md-sys-color-primary);
+}
+
+.brand-text h1 {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.25;
+}
+
+.brand-text span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Top-right action icons: Circular M3 buttons with raised clay on hover, inset on active */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+.icon-btn:hover {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.45), inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.icon-btn:active {
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6), inset -1px -1px 2px rgba(255, 255, 255, 0.05);
+  transform: translateY(0);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Views */
+.view {
+  padding: 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Search & Action Bar (Recessed Clay Search Pill, Raised Sort & + Add Buttons)
+   ========================================================================== */
+.controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--md-sys-color-on-surface-variant);
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+  z-index: 2;
+  transition: color 0.2s ease;
+}
+
+.search-box:focus-within .search-icon {
+  color: var(--md-sys-color-primary);
+}
+
+/* Search input: Full M3 pill with Recessed Clay Well */
+.search-box input[type="text"],
+.search-box #search-input {
+  width: 100%;
+  height: 44px;
+  background-color: var(--md-sys-color-surface-well);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--md-shape-corner-full);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.65), inset -2px -2px 4px rgba(255, 255, 255, 0.04);
+  padding: 0 38px 0 42px !important;
+  color: var(--md-sys-color-on-surface);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+.search-box input[type="text"]:focus,
+.search-box #search-input:focus {
+  border-color: rgba(168, 199, 250, 0.3);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 4px rgba(255, 255, 255, 0.06), 0 0 0 2px rgba(168, 199, 250, 0.22);
+}
+
+.search-box input[type="text"]::placeholder,
+.search-box #search-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.85;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--md-shape-corner-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.clear-search-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Primary Clay Button: "+ Add" Button */
+.btn-fab {
+  height: 44px;
+  background: linear-gradient(145deg, #254F8E, #1B3B6B);
+  color: var(--md-sys-color-on-primary-container);
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(15, 35, 68, 0.6), inset 2px 2px 4px rgba(255, 255, 255, 0.22), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  transition: all 0.2s var(--md-motion-spring);
+  white-space: nowrap;
+}
+
+.btn-fab:hover {
+  background: linear-gradient(145deg, #2C5CA3, #20457C);
+  box-shadow: 0 8px 18px rgba(15, 35, 68, 0.75), inset 2px 2px 4px rgba(255, 255, 255, 0.3), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.btn-fab:active {
+  transform: translateY(0);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.6), inset -2px -2px 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Sort Control: Full M3 Pill with Raised Clay Surface */
+.sort-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.btn-sort {
+  height: 44px;
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  padding: 0 14px;
+  color: var(--md-sys-color-on-surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--clay-raised-shadow);
+  transition: all 0.2s var(--md-motion-spring);
+  user-select: none;
+}
+
+.btn-sort:hover {
+  color: #ffffff;
+  box-shadow: var(--clay-raised-hover-shadow);
+  transform: translateY(-1px);
+}
+
+.btn-sort:active,
+.btn-sort.active,
+.btn-sort[aria-expanded="true"] {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-primary);
+  box-shadow: var(--clay-raised-active-shadow);
+  transform: translateY(0);
+}
+
+.btn-sort .sort-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-primary);
+}
+
+.btn-sort .sort-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.btn-sort .sort-chevron {
+  color: var(--md-sys-color-on-surface-variant);
+  transition: transform 0.2s ease;
+}
+
+.btn-sort[aria-expanded="true"] .sort-chevron {
+  transform: rotate(180deg);
+  color: var(--md-sys-color-primary);
+}
+
+/* Sort Dropdown Menu (Clay Surface) */
+.sort-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 204px;
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 16px 32px -4px rgba(0, 0, 0, 0.65), inset 2px 2px 4px rgba(255, 255, 255, 0.08), inset -3px -3px 6px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: sortMenuFadeIn 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes sortMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sort-menu-header {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 6px 10px 4px 10px;
+}
+
+.sort-option {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: var(--md-shape-corner-md);
+  padding: 8px 10px;
+  color: var(--md-sys-color-on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.sort-option:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.sort-option.active {
+  background-color: rgba(168, 199, 250, 0.12);
+  color: var(--md-sys-color-primary);
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.05);
+}
+
+.sort-option-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sort-option-left svg {
+  color: var(--md-sys-color-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.sort-option.active .sort-option-left svg {
+  color: var(--md-sys-color-primary);
+}
+
+.sort-option-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sort-option-title {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sort-option-desc {
+  font-size: 10px;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 1px;
+}
+
+.sort-option .sort-check {
+  color: var(--md-sys-color-primary);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.sort-option.active .sort-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   Account Cards & Accounts List (Raised Clay Surface + 24px Squircle + 12px Gap)
+   ========================================================================== */
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* 12px vertical gap so outer shadows do not clip */
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  padding: 4px 6px 16px 6px; /* Outer shadow breathing room */
+}
+
+/* Account Card: Raised Clay Surface (border-radius: 24px, no border, 3-layer clay shadow) */
+.account-card {
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 24px;
+  padding: 14px 18px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.45), inset 2px 2px 4px rgba(255, 255, 255, 0.07), inset -3px -3px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.22s var(--md-motion-spring);
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+.account-card.menu-open,
+.account-card:has(.btn-card-menu.active),
+.account-card:has(.account-dropdown-menu:not(.hidden)) {
+  z-index: 100 !important;
+}
+
+/* Card Hover: Smoothly lift (-2px) & brighten top-left inset highlight */
+.account-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -4px rgba(0, 0, 0, 0.55), inset 2px 2px 4px rgba(255, 255, 255, 0.11), inset -3px -3px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Card Click / Active / Copied Flash: Tactile scale(0.98) & deeper inset shadow */
+.account-card:active {
+  transform: scale(0.98);
+  box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.65), inset -2px -2px 4px rgba(255, 255, 255, 0.05);
+}
+
+.account-card.copied-flash {
+  transform: scale(0.98);
+  background-color: var(--md-sys-color-primary-container) !important;
+  box-shadow: 0 0 0 2px var(--md-sys-color-primary), inset 3px 3px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+.account-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Brand Avatar Icon: Puffy clay squircle (border-radius: 16px) with inner highlight */
+.service-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.45), inset 2px 2px 3px rgba(255, 255, 255, 0.18), inset -2px -2px 4px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.account-card:hover .service-avatar {
+  transform: scale(1.03);
+}
+
+.service-avatar svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Account Info Texts */
+.account-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  padding: 1px 0;
+}
+
+.issuer-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0;
+  margin: 0 0 2px 0;
+  display: block;
+  letter-spacing: -0.01em;
+}
+
+.account-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.account-label-icon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.85;
+}
+
+.account-email-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  letter-spacing: 0.01em;
+}
+
+.account-card:hover .account-label {
+  color: #cdd0da;
+}
+
+.account-card:hover .account-label-icon {
+  color: var(--md-sys-color-primary);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   OTP Code Badge & Progress Bar (Recessed Clay Well + Soft Glow Progress Bar)
+   ========================================================================== */
+.code-action-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 6-Digit OTP Container: Recessed Clay Well */
+.code-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--md-sys-color-surface-well);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.65), inset -2px -2px 4px rgba(255, 255, 255, 0.04);
+  padding: 8px 16px 11px 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s var(--md-motion-spring);
+  user-select: none;
+}
+
+.code-container:hover {
+  background-color: #16181F;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.code-container:active {
+  transform: scale(0.98);
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.8), inset -2px -2px 4px rgba(255, 255, 255, 0.03);
+}
+
+/* Monospace OTP Digits */
+.code-display {
+  font-family: ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Consolas, monospace;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.2;
+}
+
+/* Countdown Timer Bar: In lower edge of OTP well with soft pastel glow */
+.chip-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+
+.chip-progress-fill {
+  height: 100%;
+  border-radius: 0;
+  background-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 8px rgba(168, 199, 250, 0.5);
+  transition: width 0.6s linear, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chip-progress-fill.warning {
+  background-color: var(--md-sys-color-warning);
+  box-shadow: 0 0 8px rgba(255, 185, 81, 0.55);
+}
+
+.chip-progress-fill.danger {
+  background-color: var(--md-sys-color-error);
+  box-shadow: 0 0 8px rgba(255, 180, 171, 0.6);
+}
+
+.account-card.copied-flash .code-container {
+  background-color: var(--md-sys-color-surface-well) !important;
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.8), inset -2px -2px 4px rgba(255, 255, 255, 0.05) !important;
+}
+
+.account-card.copied-flash .code-display {
+  color: var(--md-sys-color-primary) !important;
+}
+
+/* 3-Dot Kebab Menu Button */
+.account-menu-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.btn-card-menu {
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+.account-card:hover .btn-card-menu {
+  color: var(--md-sys-color-on-surface);
+}
+
+.btn-card-menu:hover,
+.btn-card-menu.active {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.08), inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.4);
+}
+
+.btn-card-menu:active {
+  transform: scale(0.92);
+}
+
+/* Account Card Actions Dropdown */
+.account-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 180px;
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 16px 32px -4px rgba(0, 0, 0, 0.65), inset 2px 2px 4px rgba(255, 255, 255, 0.08), inset -3px -3px 6px rgba(0, 0, 0, 0.6);
+  padding: 6px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: dropdown-fade-in 0.16s cubic-bezier(0, 0, 0.2, 1);
+  transform-origin: top right;
+  backdrop-filter: blur(12px);
+}
+
+.account-dropdown-menu.open-up {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform-origin: bottom right;
+}
+
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--md-shape-corner-md);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.dropdown-item svg {
+  color: var(--md-sys-color-on-surface-variant);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.dropdown-item:hover svg {
+  color: var(--md-sys-color-primary);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.06);
+  margin: 4px 0;
+}
+
+.dropdown-item.text-danger {
+  color: var(--md-sys-color-error);
+}
+
+.dropdown-item.text-danger svg {
+  color: var(--md-sys-color-error);
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: rgba(147, 0, 10, 0.35);
+  color: #ffffff;
+}
+
+.dropdown-item.text-danger:hover svg {
+  color: #ffffff;
+}
+
+/* Empty State */
+.empty-state {
+  margin: auto;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  color: var(--md-sys-color-outline-variant);
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 4px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   Security Views (Lock & Initialization Cards)
+   ========================================================================== */
+.security-card {
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 28px;
+  padding: 30px 24px;
+  margin: auto 0;
+  text-align: center;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), inset 2px 2px 5px rgba(255, 255, 255, 0.07), inset -4px -4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.security-card .icon-wrapper {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  background: #1A2B45;
+  color: var(--md-sys-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--clay-raised-shadow);
+}
+
+.security-card .icon-wrapper.lock-glow {
+  background: #3B1414;
+  color: var(--md-sys-color-error);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.5), inset 2px 2px 4px rgba(255, 255, 255, 0.1), inset -3px -3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.security-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 6px;
+}
+
+.security-card p {
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 22px;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Form inputs: Recessed Clay Well */
+input[type="text"]:not(#search-input),
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  height: 44px;
+  background-color: var(--md-sys-color-surface-well);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--md-shape-corner-md);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.65), inset -2px -2px 4px rgba(255, 255, 255, 0.04);
+  padding: 0 14px;
+  color: var(--md-sys-color-on-surface);
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(168, 199, 250, 0.3);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.75), inset -2px -2px 4px rgba(255, 255, 255, 0.06), 0 0 0 2px rgba(168, 199, 250, 0.22);
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.password-toggle-btn:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Primary Button (Claymorphic) */
+.btn-primary {
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(145deg, #254F8E, #1B3B6B);
+  color: var(--md-sys-color-on-primary-container);
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 14px rgba(15, 35, 68, 0.6), inset 2px 2px 4px rgba(255, 255, 255, 0.22), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(145deg, #2C5CA3, #20457C);
+  box-shadow: 0 8px 18px rgba(15, 35, 68, 0.75), inset 2px 2px 4px rgba(255, 255, 255, 0.3), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.6), inset -2px -2px 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Secondary Button (Raised Clay) */
+.btn-secondary {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.4), inset 2px 2px 4px rgba(255, 255, 255, 0.07), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.5), inset 2px 2px 4px rgba(255, 255, 255, 0.11), inset -3px -3px 6px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6), inset -1px -1px 3px rgba(255, 255, 255, 0.05);
+}
+
+/* Error Banner */
+.error-banner {
+  background-color: rgba(147, 0, 10, 0.35);
+  border: 1px solid rgba(255, 180, 171, 0.3);
+  color: var(--md-sys-color-error);
+  border-radius: var(--md-shape-corner-sm);
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 14px;
+  text-align: left;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Modals & Dialogs (Raised Clay Modal Cards & Recessed Tabs)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-content {
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  box-shadow: 0 24px 48px -8px rgba(0, 0, 0, 0.8), inset 2px 2px 5px rgba(255, 255, 255, 0.08), inset -4px -4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Tabs: Recessed Clay Well */
+.tabs-nav {
+  display: flex;
+  background-color: var(--md-sys-color-surface-well);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--md-shape-corner-full);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6), inset -1px -1px 3px rgba(255, 255, 255, 0.03);
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.2s var(--md-motion-spring);
+}
+
+.tab-btn:hover:not(.active) {
+  color: var(--md-sys-color-on-surface);
+}
+
+.tab-btn.active {
+  background: linear-gradient(145deg, #254F8E, #1B3B6B);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: 0 4px 10px rgba(15, 35, 68, 0.5), inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.2), inset -2px -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Floating Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border: none;
+  border-radius: var(--md-shape-corner-full);
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.65), inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.1), inset -2px -2px 4px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s var(--md-motion-spring);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast svg {
+  color: var(--md-sys-color-primary);
+}
+
+/* Details & Export Cards */
+.label-hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-left: 4px;
+}
+
+.details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.details-card {
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.4), inset 2px 2px 4px rgba(255, 255, 255, 0.06), inset -2px -2px 5px rgba(0, 0, 0, 0.45);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.details-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.details-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  word-break: break-all;
+}
+
+.secret-display-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.secret-display-row input {
+  flex: 1;
+  height: 38px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 0 10px;
+  background-color: var(--md-sys-color-surface-well);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--md-shape-corner-sm);
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.6), inset -1px -1px 2px rgba(255, 255, 255, 0.03);
+  color: var(--md-sys-color-on-surface);
+  letter-spacing: 0.05em;
+}
+
+.icon-btn-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--md-shape-corner-sm);
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  box-shadow: var(--clay-raised-shadow);
+  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.icon-btn-sm:hover {
+  color: var(--md-sys-color-primary);
+  box-shadow: var(--clay-raised-hover-shadow);
+  transform: translateY(-1px);
+}
+
+.icon-btn-sm:active {
+  box-shadow: var(--clay-raised-active-shadow);
+  transform: translateY(0);
+}
+
+/* Export Modal Styles */
+.export-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.export-card {
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.4), inset 2px 2px 4px rgba(255, 255, 255, 0.06), inset -2px -2px 5px rgba(0, 0, 0, 0.45);
+  padding: 16px;
+}
+
+.export-card-header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.export-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--clay-raised-shadow);
+}
+
+.export-card-icon.zip-icon {
+  background-color: #1A2B45;
+  color: var(--md-sys-color-primary);
+}
+
+.export-card-info h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 3px;
+}
+
+.export-card-info p {
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  line-height: 1.4;
+}
+
+.export-card-info code {
+  background-color: var(--md-sys-color-surface-well);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--md-sys-color-primary);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* QR Code Scanner & Dropzone */
+.qr-scanner-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.qr-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--md-sys-color-outline);
+  font-size: 11px;
+  font-weight: 700;
+}
+.qr-divider::before,
+.qr-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.qr-divider span {
+  padding: 0 8px;
+}
+
+.qr-dropzone {
+  border: 2px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 22px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: var(--md-sys-color-surface-well);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5), inset -1px -1px 3px rgba(255, 255, 255, 0.03);
+  transition: all 0.2s ease;
+}
+
+.qr-dropzone:hover,
+.qr-dropzone.dragover {
+  border-color: var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-surface-container);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.06);
+}
+
+.qr-dropzone p {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 6px;
+}
+
+.qr-feedback {
+  padding: 8px 12px;
+  border-radius: var(--md-shape-corner-xs);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.qr-feedback.success {
+  background-color: rgba(52, 168, 83, 0.15);
+  color: #34A853;
+}
+.qr-feedback.error {
+  background-color: rgba(234, 67, 53, 0.15);
+  color: #EA4335;
+}
