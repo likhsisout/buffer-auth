@@ -16,6 +16,7 @@ function createMockInput(attrs: {
   readOnly?: boolean;
   processed?: string;
   parentInputs?: any[];
+  labelText?: string;
 }): HTMLInputElement {
   const store = new Map<string, string>();
   if (attrs.processed) {
@@ -42,6 +43,7 @@ function createMockInput(attrs: {
     hasAttribute: (name: string) => store.has(name),
     getAttribute: (name: string) => store.get(name) || null,
     setAttribute: (name: string, val: string) => store.set(name, val),
+    labels: attrs.labelText ? [{ textContent: attrs.labelText }] : [],
     parentElement: attrs.parentInputs
       ? {
           querySelectorAll: (_sel: string) => attrs.parentInputs,
@@ -81,6 +83,11 @@ describe('2FA / OTP Field Detection Heuristics', () => {
     expect(isOtpField(createMockInput({ placeholder: '000000', type: 'text' }))).toBe(true);
     expect(isOtpField(createMockInput({ placeholder: 'Enter 6-digit code', type: 'text' }))).toBe(true);
     expect(isOtpField(createMockInput({ placeholder: 'Verification code', type: 'text' }))).toBe(true);
+
+    // Instagram / Meta React-style 2FA inputs
+    expect(isOtpField(createMockInput({ ariaLabel: 'Confirmation code', type: 'text' }))).toBe(true);
+    expect(isOtpField(createMockInput({ ariaLabel: '6-digit code', type: 'text' }))).toBe(true);
+    expect(isOtpField(createMockInput({ id: '_r_3_', type: 'text', labelText: 'Security code' }))).toBe(true);
   });
 
   it('detects 6-digit numeric pattern or length inputs', () => {
@@ -98,9 +105,10 @@ describe('2FA / OTP Field Detection Heuristics', () => {
     expect(isOtpField(createMockInput({ name: 'username', type: 'text' }))).toBe(false);
     expect(isOtpField(createMockInput({ name: 'email', type: 'email' }))).toBe(false);
 
-    // Postal codes / zip codes / CVV
+    // Postal codes / zip codes / CVV / country code
     expect(isOtpField(createMockInput({ name: 'postal_code', type: 'text' }))).toBe(false);
     expect(isOtpField(createMockInput({ name: 'zipCode', type: 'text' }))).toBe(false);
+    expect(isOtpField(createMockInput({ name: 'country_code', type: 'text' }))).toBe(false);
     expect(isOtpField(createMockInput({ name: 'cvv', type: 'text' }))).toBe(false);
 
     // Already processed fields

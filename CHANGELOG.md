@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.3] - 2026-12-15
+
+### Fixed
+- **Instagram & Meta React 2FA Autofill Detection**:
+  - Added `<label>` and `aria-labelledby` text extraction (`getAssociatedLabelText`) to `isOtpField()` so inputs with generated React IDs and floating labels are reliably detected.
+  - Added recognition for `"confirmation code"`, `"6-digit code"`, `"8-digit code"`, `"digit code"`, `"backup code"`, and `"recovery code"` inputs, while excluding `"country"` codes from false positives.
+  - Expanded `OTP_TARGETED_SELECTOR` to include `aria-label` 2FA keywords and `maxlength="6"` / `maxlength="8"` attributes for large DOMs.
+  - Added a `250ms` follow-up badge position check for animated/fade-in 2FA modals.
+
+---
+
 ## [1.2.2] - 2026-10-17
 
 ### Fixed

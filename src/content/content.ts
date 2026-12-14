@@ -50,6 +50,37 @@ export function getSegmentedCluster(el: HTMLInputElement): HTMLInputElement[] | 
 }
 
 /**
+ * Extract text from associated <label> elements or aria-labelledby references
+ */
+function getAssociatedLabelText(el: HTMLInputElement): string {
+  const parts: string[] = [];
+  try {
+    if (el.labels && el.labels.length > 0) {
+      for (let i = 0; i < el.labels.length; i++) {
+        const text = el.labels[i].textContent?.trim();
+        if (text) parts.push(text);
+      }
+    } else if (typeof el.closest === 'function') {
+      const parentLabel = el.closest('label');
+      const text = parentLabel?.textContent?.trim();
+      if (text) parts.push(text);
+    }
+
+    const labelledBy = typeof el.getAttribute === 'function' ? el.getAttribute('aria-labelledby') : null;
+    if (labelledBy && typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+      for (const refId of labelledBy.trim().split(/\s+/)) {
+        const refEl = document.getElementById(refId);
+        const text = refEl?.textContent?.trim();
+        if (text) parts.push(text);
+      }
+    }
+  } catch {
+    // Ignored in restricted or mock DOMs
+  }
+  return parts.join(' ');
+}
+
+/**
  * Heuristic check if an input field is an OTP / 2FA field
  */
 export function isOtpField(el: HTMLInputElement): boolean {
@@ -114,10 +145,11 @@ export function isOtpField(el: HTMLInputElement): boolean {
   const placeholder = normalize(el.placeholder || '');
   const ariaLabel = normalize(el.getAttribute('aria-label') || '');
   const title = normalize(el.title || '');
-  const combined = `${name} ${id} ${placeholder} ${ariaLabel} ${title}`;
+  const labelText = normalize(getAssociatedLabelText(el));
+  const combined = `${name} ${id} ${placeholder} ${ariaLabel} ${title} ${labelText}`;
 
-  // Reject non-2FA fields (postal codes, zip, cvc, currency, coupons)
-  const nonOtpTerms = ['postal', 'zip', 'coupon', 'promo', 'discount', 'currency', 'area', 'cvv', 'cvc'];
+  // Reject non-2FA fields (postal codes, zip, cvc, currency, coupons, country/area codes)
+  const nonOtpTerms = ['postal', 'zip', 'coupon', 'promo', 'discount', 'currency', 'area', 'country', 'cvv', 'cvc'];
   if (nonOtpTerms.some((term) => combined.includes(term))) {
     return false;
   }
@@ -129,6 +161,7 @@ export function isOtpField(el: HTMLInputElement): boolean {
     'mfa',
     'totp',
     'verification code',
+    'confirmation code',
     'authenticator',
     'two factor',
     'two step',
@@ -136,6 +169,11 @@ export function isOtpField(el: HTMLInputElement): boolean {
     '2 step',
     'one time code',
     'security code',
+    '6 digit code',
+    '8 digit code',
+    'digit code',
+    'backup code',
+    'recovery code',
   ];
   const hasExplicit2fa = explicit2faTerms.some((term) => combined.includes(term));
 
@@ -182,6 +220,8 @@ export function isOtpField(el: HTMLInputElement): boolean {
       el.size === 8 ||
       combined.includes('auth') ||
       combined.includes('security') ||
+      combined.includes('confirm') ||
+      combined.includes('digit') ||
       combined.includes('login') ||
       combined.includes('sign in') ||
       combined.includes('enter') ||
@@ -1362,16 +1402,17 @@ function attachAutofillTrigger(input: HTMLInputElement) {
 
   activeBadgeUpdaters.add(updateBadgePosition);
 
-  // Initial positioning
+  // Initial positioning (including delayed check for CSS fade-in modals)
   updateBadgePosition();
   requestAnimationFrame(updateBadgePosition);
+  setTimeout(updateBadgePosition, 250);
 }
 
 /**
  * Scan document for OTP input fields
  */
 const OTP_TARGETED_SELECTOR =
-  'input[autocomplete*="one-time-code" i], input[autocomplete="2fa" i], input[name*="otp" i], input[name*="2fa" i], input[name*="mfa" i], input[name*="totp" i], input[name*="code" i], input[name*="token" i], input[name*="pin" i], input[name*="passcode" i], input[name*="twofactor" i], input[name*="twostep" i], input[id*="otp" i], input[id*="2fa" i], input[id*="totp" i], input[id*="code" i], input[id*="token" i], input[id*="pin" i], input[id*="passcode" i], input[placeholder*="code" i], input[placeholder*="otp" i], input[placeholder*="token" i], input[placeholder*="pin" i], input[type="tel"], input[type="number"], input[inputmode="numeric"]';
+  'input[autocomplete*="one-time-code" i], input[autocomplete="2fa" i], input[name*="otp" i], input[name*="2fa" i], input[name*="mfa" i], input[name*="totp" i], input[name*="code" i], input[name*="token" i], input[name*="pin" i], input[name*="passcode" i], input[name*="twofactor" i], input[name*="twostep" i], input[id*="otp" i], input[id*="2fa" i], input[id*="totp" i], input[id*="code" i], input[id*="token" i], input[id*="pin" i], input[id*="passcode" i], input[placeholder*="code" i], input[placeholder*="otp" i], input[placeholder*="token" i], input[placeholder*="pin" i], input[aria-label*="code" i], input[aria-label*="otp" i], input[aria-label*="2fa" i], input[aria-label*="security" i], input[aria-label*="verification" i], input[aria-label*="authenticator" i], input[maxlength="6"], input[maxlength="8"], input[type="tel"], input[type="number"], input[inputmode="numeric"]';
 
 function scanForOtpFields(root: ParentNode = document) {
   const candidates = root.querySelectorAll<HTMLInputElement>(OTP_TARGETED_SELECTOR);
